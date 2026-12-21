@@ -55,10 +55,17 @@
                 </div>
             </a>
 
-            <button onclick="mostrarTela('login')"
-                class="border border-borderlight px-5 py-2 rounded-lg text-sm font-semibold hover:bg-gray-50">
+            <div class="flex items-center gap-3">
+                <a href="{{ route('login') }}"
+                    class="border border-borderlight px-5 py-2 rounded-lg text-sm font-semibold hover:bg-gray-50">
                 Entrar
-            </button>
+                </a>
+
+                <a href="{{ route('register') }}"
+                    class="bg-primary text-white px-5 py-2 rounded-lg text-sm font-semibold hover:bg-red-800">
+                    Registar
+                </a>
+            </div>
 
         </div>
     </header>
@@ -97,10 +104,10 @@
                             Enviar uma dúvida
                         </button>
 
-                        <button onclick="mostrarTela('login')"
+                        <a href="{{ route('login') }}"
                             class="border border-borderlight bg-white px-7 py-3 rounded-lg font-semibold hover:bg-gray-50 transition">
                             Aceder à minha conta
-                        </button>
+                        </a>
 
                     </div>
 
@@ -156,80 +163,6 @@
 
                     </div>
 
-                </div>
-
-            </div>
-        </section>
-
-
-        <!-- TELA DE LOGIN -->
-        <section id="tela-login" class="hidden min-h-[65vh] flex items-center justify-center">
-
-            <div class="bg-white border border-borderlight rounded-2xl p-8 w-full max-w-md shadow-sm">
-
-                <div class="text-center mb-8">
-
-                    <div class="w-14 h-14 bg-red-50 text-primary rounded-xl flex items-center justify-center text-2xl mx-auto mb-4">
-                        →
-                    </div>
-
-                    <h2 class="font-display text-2xl font-bold">
-                        Bem-vindo de volta
-                    </h2>
-
-                    <p class="text-muted text-sm mt-2">
-                        Entre na sua conta para continuar.
-                    </p>
-
-                </div>
-
-                <form onsubmit="return demonstrarEnvio(event)" class="space-y-5">
-
-                    <div>
-                        <label class="block text-sm font-semibold mb-2">
-                            Endereço de e-mail
-                        </label>
-
-                        <input type="email" required
-                            placeholder="exemplo@email.com"
-                            class="w-full border border-borderlight rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-1 focus:ring-primary">
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-semibold mb-2">
-                            Palavra-passe
-                        </label>
-
-                        <input type="password" required
-                            placeholder="Introduza a sua palavra-passe"
-                            class="w-full border border-borderlight rounded-lg px-4 py-3 outline-none focus:border-primary focus:ring-1 focus:ring-primary">
-                    </div>
-
-                    <div class="flex items-center justify-between text-sm">
-
-                        <label class="flex items-center gap-2">
-                            <input type="checkbox">
-                            Manter sessão
-                        </label>
-
-                        <a href="#" class="text-primary font-semibold">
-                            Recuperar palavra-passe
-                        </a>
-
-                    </div>
-
-                    <button type="submit"
-                        class="w-full bg-primary text-white py-3 rounded-lg font-semibold hover:bg-red-800 transition">
-                        Entrar
-                    </button>
-
-                </form>
-
-                <div class="text-center mt-6">
-                    <button onclick="mostrarTela('inicio')"
-                        class="text-sm text-muted hover:text-primary">
-                        Voltar à página inicial
-                    </button>
                 </div>
 
             </div>
@@ -347,7 +280,6 @@
         function mostrarTela(tela) {
 
             document.getElementById('tela-inicio').classList.add('hidden');
-            document.getElementById('tela-login').classList.add('hidden');
             document.getElementById('tela-formulario').classList.add('hidden');
 
             document.getElementById('tela-' + tela).classList.remove('hidden');
@@ -356,16 +288,6 @@
                 top: 0,
                 behavior: 'smooth'
             });
-
-        }
-
-        function demonstrarEnvio(event) {
-
-            event.preventDefault();
-
-            alert('Formulário preparado. A integração com o backend será feita posteriormente.');
-
-            return false;
 
         }
 

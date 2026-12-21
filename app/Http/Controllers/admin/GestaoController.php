@@ -1,5 +1,6 @@
 <?php
-namespace App\Http\Controllers;
+
+namespace App\Http\Controllers\admin;
 use Illuminate\Http\Request;
 
 class GestaoController extends Controller
@@ -7,7 +8,8 @@ class GestaoController extends Controller
 
     public function index()
     {
-        return "Página de gestão";
+
+        return view('_admin.index');
     }
 
 
