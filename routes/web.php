@@ -30,13 +30,9 @@ Route::middleware([
     // Descomenta ->middleware('admin') depois de criares o middleware que verifica users.tipo = 'admin'.
     Route::prefix('utilizadores')->name('users.')->controller(UserController::class)->group(function () {
         Route::get('/', 'index')->name('index');
-        Route::get('/criar', 'create')->name('create');
         Route::post('/', 'store')->name('store');
-        Route::get('/{user}', 'show')->name('show');
-        Route::get('/{user}/editar', 'edit')->name('edit');
         Route::put('/{user}', 'update')->name('update');
-        Route::delete('/{user}', 'destroy')->name('destroy');
-        Route::patch('/{user}/estado', 'alternarEstado')->name('estado');
+        Route::delete('/{user}', 'destroy')->name('destroy'); //dashboard.users.destroy
     });//->middleware('admin');
 
     // DÚVIDAS
