@@ -7,14 +7,14 @@
 
 <style>
     .dz {
-        max-width: 1100px;
-        margin: 0 auto;
+        max-width: 1200px;
+        margin: auto;
         padding: 28px 24px;
         color: #1c1917;
         font-size: 14px;
     }
 
-    .dz *, .dz *::before, .dz *::after {
+    .dz * {
         box-sizing: border-box;
     }
 
@@ -22,52 +22,45 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 16px;
         flex-wrap: wrap;
-        margin-bottom: 22px;
+        gap: 15px;
+        margin-bottom: 25px;
     }
 
     .dz h1 {
-        font-size: 28px;
+        font-size: 26px;
         font-weight: 700;
-        letter-spacing: -.5px;
         margin: 0;
     }
 
     .dz-topo p {
-        margin: 4px 0 0;
         color: #78716c;
+        margin: 5px 0 0;
     }
 
-    .dz .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        height: 38px;
-        width: 38px;
-        padding: 0;
-        border-radius: 10px;
-        border: 1px solid #e7e5e4;
+    .dz-estatisticas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-bottom: 22px;
+    }
+
+    .dz-stat {
         background: #fff;
-        color: #dc2626;
-        font: inherit;
-        cursor: pointer;
+        border: 1px solid #e7e5e4;
+        border-radius: 13px;
+        padding: 18px;
     }
 
-    .dz .btn:hover {
-        background: #fef2f2;
-        border-color: #fecaca;
+    .dz-stat small {
+        color: #78716c;
+        display: block;
+        margin-bottom: 8px;
     }
 
-    .dz svg {
-        width: 17px;
-        height: 17px;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+    .dz-stat strong {
+        font-size: 25px;
+        font-weight: 700;
     }
 
     .dz-cartao {
@@ -81,23 +74,23 @@
         width: 100%;
         border-collapse: collapse;
         margin: 0;
+        min-width: 850px;
     }
 
     .dz th {
-        text-align: left;
         background: #fafaf9;
         color: #78716c;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 600;
-        padding: 13px 20px;
+        padding: 15px;
+        text-align: left;
         border-bottom: 1px solid #e7e5e4;
         white-space: nowrap;
     }
 
     .dz td {
-        padding: 14px 20px;
+        padding: 15px;
         border-bottom: 1px solid #f0eeec;
-        color: #57534e;
         vertical-align: middle;
     }
 
@@ -105,103 +98,139 @@
         background: #fafaf9;
     }
 
-    .dz .direita {
-        text-align: right;
-        white-space: nowrap;
-    }
-
-    .dz .duvida-texto {
-        max-width: 380px;
-        color: #1c1917;
-        font-weight: 500;
+    .dz-duvida {
+        max-width: 280px;
+        font-weight: 600;
+        color: #292524;
         line-height: 1.5;
     }
 
-    .dz .utilizador strong {
+    .dz-utilizador strong {
         display: block;
-        color: #1c1917;
+        color: #292524;
     }
 
-    .dz .utilizador small {
+    .dz-utilizador small {
         color: #78716c;
-        font-size: 13px;
     }
 
-    .dz .estado {
+    .dz-badge {
         display: inline-flex;
-        align-items: center;
-        padding: 5px 10px;
+        padding: 5px 9px;
         border-radius: 20px;
-        background: #f5f5f4;
-        color: #57534e;
-        font-size: 12px;
-        font-weight: 600;
+        font-size: 11px;
+        font-weight: 700;
         white-space: nowrap;
     }
 
-    .dz .estado-pendente {
+    .dz-alta {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .dz-media {
         background: #fef3c7;
         color: #92400e;
     }
 
-    .dz .estado-resolvido {
+    .dz-baixa {
         background: #dcfce7;
         color: #166534;
     }
 
-    .dz .estado-em-andamento {
+    .dz-estado {
+        background: #f5f5f4;
+        color: #57534e;
+    }
+
+    .dz-respondida {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .dz-atendimento {
         background: #dbeafe;
         color: #1e40af;
+    }
+
+    .dz-pendente {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .dz-acoes {
+        display: flex;
+        justify-content: flex-end;
+        gap: 7px;
+    }
+
+    .dz-btn {
+        width: 35px;
+        height: 35px;
+        border: 1px solid #e7e5e4;
+        background: #fff;
+        color: #57534e;
+        border-radius: 9px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .dz-btn:hover {
+        background: #f5f5f4;
+        color: #b91c1c;
+    }
+
+    .dz-btn svg {
+        width: 17px;
+        height: 17px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
     }
 
     .dz-rodape {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
-        padding: 14px 20px;
+        padding: 15px;
         color: #78716c;
-        font-size: 13px;
+        gap: 12px;
     }
 
-    .dz .paginacao {
-        display: inline-flex;
-        gap: 8px;
+    .dz-paginacao {
+        display: flex;
+        gap: 7px;
     }
 
-    .dz .paginacao a {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        height: 36px;
-        padding: 0 14px;
+    .dz-paginacao a {
+        padding: 8px 12px;
         border: 1px solid #e7e5e4;
-        border-radius: 9px;
+        border-radius: 8px;
         color: #44403c;
-        background: #fff;
         text-decoration: none;
-        font-weight: 600;
     }
 
-    .dz .paginacao a:hover {
-        background: #fafaf9;
+    .dz-vazio {
+        text-align: center;
+        padding: 45px 15px !important;
+        color: #78716c;
     }
 
-    @media (max-width: 640px) {
+    @media(max-width: 700px) {
         .dz {
-            padding: 16px 10px;
+            padding: 18px 10px;
         }
 
-        .dz .opcional {
-            display: none;
+        .dz-estatisticas {
+            grid-template-columns: 1fr;
         }
 
-        .dz th, .dz td {
-            padding: 12px 10px;
-        }
-
-        .dz .duvida-texto {
-            min-width: 180px;
+        .dz-rodape {
+            flex-direction: column;
+            align-items: flex-start;
         }
     }
 </style>
@@ -210,15 +239,32 @@
 
     <!-- CABEÇALHO -->
     <div class="dz-topo">
-
         <div>
             <h1>Dúvidas</h1>
+            <p>Gestão e acompanhamento das dúvidas analisadas pela IA.</p>
+        </div>
+    </div>
 
-            <p>
-                {{ $duvidas->total() }}
-                {{ $duvidas->total() === 1 ? 'dúvida registada' : 'dúvidas registadas' }}
-                na plataforma.
-            </p>
+    <!-- ESTATÍSTICAS -->
+    <div class="dz-estatisticas">
+
+        <div class="dz-stat">
+            <small>Total de dúvidas</small>
+            <strong>{{ $duvidas->total() }}</strong>
+        </div>
+
+        <div class="dz-stat">
+            <small>Respondidas</small>
+            <strong>
+                {{ \App\Models\Duvida::where('estado', 'respondida')->count() }}
+            </strong>
+        </div>
+
+        <div class="dz-stat">
+            <small>Em atendimento</small>
+            <strong>
+                {{ \App\Models\Duvida::where('estado', 'em_atendimento')->count() }}
+            </strong>
         </div>
 
     </div>
@@ -227,102 +273,122 @@
     <div class="dz-cartao">
 
         <table>
-
             <thead>
                 <tr>
                     <th>Dúvida</th>
                     <th>Utilizador</th>
+                    <th>Categoria</th>
+                    <th>Prioridade</th>
                     <th>Estado</th>
-                    <th class="opcional">Data de envio</th>
-                    <th class="direita">Ações</th>
+                    <th>Data</th>
+                    <th style="text-align:right">Ações</th>
                 </tr>
             </thead>
 
             <tbody>
 
-                @forelse ($duvidas as $duvida)
+                @forelse($duvidas as $duvida)
+
+                    @php
+                        $prioridade = $duvida->prioridade ?? 'não definida';
+
+                        $classePrioridade = match($prioridade) {
+                            'alta' => 'dz-alta',
+                            'media' => 'dz-media',
+                            'baixa' => 'dz-baixa',
+                            default => 'dz-estado'
+                        };
+
+                        $estado = $duvida->estado ?? 'recebida';
+
+                        $classeEstado = match($estado) {
+                            'respondida', 'encerrada' => 'dz-respondida',
+                            'em_atendimento' => 'dz-atendimento',
+                            'recebida', 'em_analise', 'erro_analise' => 'dz-pendente',
+                            default => 'dz-estado'
+                        };
+                    @endphp
 
                     <tr>
 
-                        <!-- TEXTO DA DÚVIDA -->
+                        <!-- DÚVIDA -->
                         <td>
-                            <div class="duvida-texto">
-                                {{ \Illuminate\Support\Str::limit($duvida->texto, 100) }}
+                            <div class="dz-duvida">
+                                {{ \Illuminate\Support\Str::limit($duvida->texto, 85) }}
                             </div>
                         </td>
 
                         <!-- UTILIZADOR -->
                         <td>
-                            <div class="utilizador">
-
+                            <div class="dz-utilizador">
                                 <strong>
                                     {{ $duvida->usuario?->name ?? 'Utilizador removido' }}
                                 </strong>
-
                                 <small>
                                     {{ $duvida->usuario?->email ?? 'Sem email' }}
                                 </small>
-
                             </div>
+                        </td>
+
+                        <!-- CATEGORIA -->
+                        <td>
+                            {{ $duvida->categoria?->nome ?? 'Não classificada' }}
+                        </td>
+
+                        <!-- PRIORIDADE -->
+                        <td>
+                            <span class="dz-badge {{ $classePrioridade }}">
+                                {{ ucfirst($prioridade) }}
+                            </span>
                         </td>
 
                         <!-- ESTADO -->
                         <td>
-
-                            @php
-                                $estado = strtolower(str_replace(
-                                    [' ', '_'],
-                                    '-',
-                                    $duvida->estado ?? 'pendente'
-                                ));
-
-                                $classeEstado = match ($estado) {
-                                    'pendente' => 'estado-pendente',
-                                    'resolvido', 'concluido', 'concluído' => 'estado-resolvido',
-                                    'em-andamento' => 'estado-em-andamento',
-                                    default => '',
-                                };
-                            @endphp
-
-                            <span class="estado {{ $classeEstado }}">
-                                {{ ucfirst(str_replace('-', ' ', $estado)) }}
+                            <span class="dz-badge {{ $classeEstado }}">
+                                {{ ucfirst(str_replace('_', ' ', $estado)) }}
                             </span>
-
                         </td>
 
                         <!-- DATA -->
-                        <td class="opcional">
+                        <td>
                             {{ $duvida->created_at?->format('d/m/Y H:i') ?? '—' }}
                         </td>
 
                         <!-- AÇÕES -->
-                        <td class="direita">
+                        <td>
+                            <div class="dz-acoes">
 
-                            <form
-                                action="{{ route('dashboard.duvidas.destroy', $duvida->id) }}"
-                                method="POST"
-                                class="form-eliminar"
-                                data-texto="{{ $duvida->texto }}"
-                            >
-
-                                @csrf
-                                @method('DELETE')
-
-                                <button
-                                    type="submit"
-                                    class="btn"
-                                    title="Eliminar dúvida"
-                                    aria-label="Eliminar dúvida"
-                                >
+                                <a href="{{ route('dashboard.duvidas.show', $duvida->id) }}"
+                                   class="dz-btn"
+                                   title="Ver detalhes">
 
                                     <svg viewBox="0 0 24 24">
-                                        <path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>
+                                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                                        <circle cx="12" cy="12" r="3"/>
                                     </svg>
 
-                                </button>
+                                </a>
 
-                            </form>
+                                <form action="{{ route('dashboard.duvidas.destroy', $duvida->id) }}"
+                                      method="POST"
+                                      class="form-eliminar">
 
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button type="submit"
+                                            class="dz-btn"
+                                            title="Eliminar">
+
+                                        <svg viewBox="0 0 24 24">
+                                            <path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>
+                                        </svg>
+
+                                    </button>
+
+                                </form>
+
+                            </div>
                         </td>
 
                     </tr>
@@ -330,7 +396,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="5" style="text-align:center; padding:35px;">
+                        <td colspan="7" class="dz-vazio">
                             Ainda não existem dúvidas registadas.
                         </td>
                     </tr>
@@ -338,41 +404,20 @@
                 @endforelse
 
             </tbody>
-
         </table>
 
         <!-- RODAPÉ -->
         <div class="dz-rodape">
 
             <span>
-                A mostrar
-                {{ $duvidas->firstItem() ?? 0 }}
-                a
-                {{ $duvidas->lastItem() ?? 0 }}
-                de
-                {{ $duvidas->total() }}
+                A mostrar {{ $duvidas->firstItem() ?? 0 }}
+                a {{ $duvidas->lastItem() ?? 0 }}
+                de {{ $duvidas->total() }} dúvidas
             </span>
 
-            @if ($duvidas->hasPages())
-
-                <div class="paginacao">
-
-                    @if ($duvidas->onFirstPage())
-                    @else
-                        <a href="{{ $duvidas->previousPageUrl() }}">
-                            Anterior
-                        </a>
-                    @endif
-
-                    @if ($duvidas->hasMorePages())
-                        <a href="{{ $duvidas->nextPageUrl() }}">
-                            Seguinte
-                        </a>
-                    @endif
-
-                </div>
-
-            @endif
+            <div class="dz-paginacao">
+                {{ $duvidas->links() }}
+            </div>
 
         </div>
 
@@ -384,32 +429,21 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-
-    // Confirmação antes de eliminar uma dúvida
     document.querySelectorAll('.form-eliminar').forEach(form => {
 
-        form.addEventListener('submit', e => {
+        form.addEventListener('submit', function(e) {
 
             e.preventDefault();
 
             Swal.fire({
-
                 title: 'Eliminar dúvida?',
-
-                text: 'Esta dúvida será eliminada permanentemente. Esta ação não pode ser desfeita.',
-
+                text: 'Esta ação não poderá ser desfeita.',
                 icon: 'warning',
-
                 showCancelButton: true,
-
                 confirmButtonColor: '#b91c1c',
-
                 confirmButtonText: 'Sim, eliminar',
-
                 cancelButtonText: 'Cancelar',
-
                 reverseButtons: true
-
             }).then(resultado => {
 
                 if (resultado.isConfirmed) {
@@ -422,36 +456,14 @@
 
     });
 
-    // Mensagens de sucesso e erro
-    @if ($errors->any())
-
-        Swal.fire({
-            icon: 'error',
-            title: 'Verifique os dados',
-            text: @json($errors->first()),
-            confirmButtonColor: '#b91c1c'
-        });
-
-    @elseif (session('success'))
-
+    @if(session('success'))
         Swal.fire({
             icon: 'success',
-            title: 'Operação realizada!',
+            title: 'Sucesso!',
             text: @json(session('success')),
             confirmButtonColor: '#b91c1c'
         });
-
-    @elseif (session('error'))
-
-        Swal.fire({
-            icon: 'error',
-            title: 'Ocorreu um erro!',
-            text: @json(session('error')),
-            confirmButtonColor: '#b91c1c'
-        });
-
     @endif
-
 </script>
 
 @endsection

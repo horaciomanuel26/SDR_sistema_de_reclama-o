@@ -39,7 +39,7 @@ Route::middleware([
     Route::prefix('duvidas')->name('duvidas.')->controller(DuvidaController::class)->group(function () {
         Route::get('/', 'index')->name('index');
         Route::get('/criar', 'create')->name('create');
-        Route::post('/', 'store')->name('store');
+        Route::post('/', 'store')->name('store'); //dashboard.duvidas.store
         Route::get('/{duvida}', 'show')->name('show');
         Route::get('/{duvida}/editar', 'edit')->name('edit');
         Route::put('/{duvida}', 'update')->name('update');

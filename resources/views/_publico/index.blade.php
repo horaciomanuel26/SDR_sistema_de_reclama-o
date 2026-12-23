@@ -173,87 +173,34 @@
                 </div>
 
 
-                <form onsubmit="return demonstrarEnvio(event)">
+                
+                <form action="{{ route('dashboard.duvidas.store') }}" method="POST">
+                    @csrf
 
-                    <!-- NOME -->
                     <div class="mb-3">
-
-                        <label class="form-label fw-semibold">
-                            Nome completo
+                        <label for="texto" class="form-label">
+                            Escreva a sua dúvida
                         </label>
 
-                        <input type="text"
-                               class="form-control form-control-lg"
-                               placeholder="Introduza o seu nome"
-                               required>
+                        <textarea
+                            name="texto"
+                            id="texto"
+                            class="form-control"
+                            rows="5"
+                            placeholder="Descreva a sua dúvida..."
+                            required
+                        >{{ old('texto') }}</textarea>
 
+                        @error('texto')
+                            <small class="text-danger">{{ $message }}</small>
+                        @enderror
                     </div>
 
-
-                    <!-- EMAIL -->
-                    <div class="mb-3">
-
-                        <label class="form-label fw-semibold">
-                            Endereço de e-mail
-                        </label>
-
-                        <input type="email"
-                               class="form-control form-control-lg"
-                               placeholder="exemplo@email.com"
-                               required>
-
-                    </div>
-
-
-                    <!-- TIPO -->
-                    <div class="mb-3">
-
-                        <label class="form-label fw-semibold">
-                            Tipo de solicitação
-                        </label>
-
-                        <select class="form-select form-select-lg" required>
-
-                            <option value="">Selecione uma opção</option>
-                            <option value="duvida">Dúvida</option>
-                            <option value="reclamacao">Reclamação</option>
-                            <option value="sugestao">Sugestão</option>
-                            <option value="outro">Outro</option>
-
-                        </select>
-
-                    </div>
-
-
-                    <!-- DESCRIÇÃO -->
-                    <div class="mb-4">
-
-                        <label class="form-label fw-semibold">
-                            Descrição da solicitação
-                        </label>
-
-                        <textarea class="form-control"
-                                  rows="5"
-                                  placeholder="Explique detalhadamente como podemos ajudar..."
-                                  required></textarea>
-
-                        <small class="text-secondary">
-                            Descreva a situação com o máximo de detalhes possível.
-                        </small>
-
-                    </div>
-
-
-                    <!-- BOTÃO -->
-                    <button type="submit"
-                            class="btn btn-primary btn-lg w-100">
-
-                        <i class="bi bi-send me-2"></i>
-                        Submeter solicitação
-
+                    <button type="submit" class="btn btn-primary">
+                        Enviar dúvida
                     </button>
-
                 </form>
+
 
 
                 <div class="text-center mt-4">
@@ -512,18 +459,6 @@
             top: 0,
             behavior: 'smooth'
         });
-
-    }
-
-
-    // DEMONSTRAÇÃO DO ENVIO
-    function demonstrarEnvio(event) {
-
-        event.preventDefault();
-
-        alert('Solicitação recebida! Esta é apenas uma demonstração.');
-
-        return false;
 
     }
 
